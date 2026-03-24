@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Magic (Dunder) Methods Visualizer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts for Code -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        magic: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slide-enter {
+            animation: slideIn 0.4s ease-out forwards;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div
+        class="max-w-4xl w-full bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col min-h-[600px] border border-slate-100">
+
+        <!-- Header / Progress -->
+        <div class="bg-magic-900 text-white p-6 relative overflow-hidden">
+            <!-- Decorative background elements -->
+            <i class="ph ph-sparkle absolute -top-4 -right-4 text-8xl text-magic-500 opacity-20"></i>
+            <i class="ph ph-magic-wand absolute -bottom-6 right-20 text-8xl text-magic-500 opacity-20"></i>
+
+            <h1 class="text-2xl font-bold flex items-center gap-2 relative z-10">
+                <i class="ph ph-magic-wand text-magic-100"></i>
+                Python Magic (Dunder) Methods
+            </h1>
+            <p class="text-magic-100 mt-1 relative z-10">Discover the hidden superpowers of Object-Oriented Programming
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="flex items-center gap-2 mt-6 relative z-10" id="progress-container">
+                <!-- Dots will be injected here via JS -->
+            </div>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <div class="flex-1 p-6 md:p-8 flex flex-col justify-center" id="slide-container">
+            <!-- Slide content injected here -->
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="bg-slate-50 p-6 border-t border-slate-100 flex justify-between items-center">
+            <button id="btn-prev"
+                class="px-6 py-2.5 rounded-xl font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
+                <i class="ph ph-arrow-left font-bold"></i> Back
+            </button>
+
+            <div class="text-sm font-medium text-slate-400" id="step-counter">
+                Step 1 of X
+            </div>
+
+            <button id="btn-next"
+                class="px-6 py-2.5 rounded-xl font-semibold text-white bg-magic-600 hover:bg-magic-500 transition-all shadow-md shadow-magic-500/30 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                Next <i class="ph ph-arrow-right font-bold"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/magic_dunber_method.js"></script>
+</body>
+
+</html>
